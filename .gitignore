@@ -1,0 +1,6 @@
+data/
+draft/
+results/*.parquet
+.ipynb_checkpoints/
+.DS_Store
+__pycache__/
