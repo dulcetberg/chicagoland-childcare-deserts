@@ -199,9 +199,7 @@ def build():
 <meta name="twitter:image" content="https://bergstromgis.com/images/{SLUG}.jpg">"""
     t = re.sub(r"<title>.*?<meta name=\"twitter:image\"[^>]*>", lambda _: meta, t, count=1, flags=re.S)
     t = re.sub(r"<style>.*?</style>", lambda _: STYLE, t, count=1, flags=re.S)
-    # the parking page's SVG colour filter isn't used here
-    t = re.sub(r'<svg width="0" height="0" style="position:absolute" aria-hidden="true">.*?</svg>\n\n',
-               "", t, count=1, flags=re.S)
+    # keep the template's #redmap SVG filter: the site header (brand.css) uses it to turn the map red
 
     stats = "".join(f'<span class="stat">{html.escape(s)}</span>' for s in stats_row)
     figures = "".join(f"<div><b>{b}</b><span>{s}</span></div>" for b, s in STATS)
